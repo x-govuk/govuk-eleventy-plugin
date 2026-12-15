@@ -42,8 +42,8 @@ export function md(markdownOptions = {}) {
 
   // markdown-it-attribution still calls `md.utils.assign`, a helper that
   // was removed from markdown-it in v14+ (it uses Object.assign internally
-  // now). Restore it before loading the plugin so it doesn’t crash.
-  md.utils.assign = md.utils.assign || Object.assign
+  // now). Copy utils because newer versions expose an immutable module namespace.
+  md.utils = { ...md.utils, assign: md.utils.assign || Object.assign }
 
   md.use(markdownItGovuk, {
     calvert: true,
